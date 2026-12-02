@@ -207,10 +207,19 @@ function param(url, key) {
   if (!q) return "";
   for (const kv of q.split("&")) {
     const i = kv.indexOf("=");
-    const k = decodeURIComponent((i < 0 ? kv : kv.slice(0, i)).replace(/\+/g, " ")).trim();
-    if (k === key) return i < 0 ? "" : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")).trim();
+    // B-MARKT-03: an undecodable pair must not abort the lead. A pair whose name
+    // cannot be decoded is skipped; an undecodable value of the matching name is
+    // "unavailable" (first occurrence keeps priority). Nothing is logged.
+    const k = decodeOrNull(i < 0 ? kv : kv.slice(0, i));
+    if (k === null || k.trim() !== key) continue;
+    if (i < 0) return "";
+    const v = decodeOrNull(kv.slice(i + 1));
+    return v === null ? "" : v.trim();
   }
   return "";
+}
+function decodeOrNull(x) {
+  try { return decodeURIComponent(x.replace(/\+/g, " ")); } catch { return null; }
 }
 
 /**
@@ -584,7 +593,11 @@ export default async (req) => {
       ? await forwardToMake(buildOutbound(f, canonical, dedup))
       : { make_sends: 0, make_send_status: "suppressed:" + dedup.dedup_status, make_send_ms: 0 };
 
-    // Observability. Operational metadata only — no email, phone or message.
+    // Keep the fixed labels used by intake diagnostics and reduce free text to presence.
+    const clientIsTestHint = trim(f.is_test);
+    const entryPoint = canonical.entry_point;
+    const knownEntryPoint = entryPoint === "markt-anfrage" ||
+      entryPoint === "markt-investor-check" || entryPoint === "markt:" + formName;
     console.log(JSON.stringify({
       fn: "markt-submission-created",
       result: send.make_sends > 0
@@ -600,12 +613,15 @@ export default async (req) => {
       brand: canonical.brand,
       is_test: canonical.is_test,
       is_test_rule: t.rule,
-      client_is_test_raw: trim(f.is_test) || "(blank)",
-      source: canonical.source,
-      entry_point: canonical.entry_point,
+      client_is_test_raw: clientIsTestHint === "true" || clientIsTestHint === "false"
+        ? clientIsTestHint : clientIsTestHint ? "(present)" : "(blank)",
+      source: canonical.source === "Markt" ? "Markt" : "(present)",
+      entry_point: knownEntryPoint ? entryPoint : "(present)",
       cid_present: Boolean(canonical.cid),
-      region: canonical.region || "(blank)",
-      cluster: canonical.cluster || "(blank)",
+      region: canonical.region ? "(present)" : "(blank)",
+      // B-MARKT-03.1: presence only — the raw value is client/URL-controlled and may
+      // carry arbitrary text. It still travels to Make in the outbound payload.
+      cluster: canonical.cluster ? "(present)" : "(blank)",
       attribution_provenance: provenance,
       // C2.1 additions
       dedup_status: dedup.dedup_status,
