@@ -447,6 +447,72 @@ async function resolveIdempotency({ correlationId, formName, fields, ingressId, 
  * Router [23] still keys on `source` — `brand` rides along but nothing in Make
  * reads it yet. Switching routing authority to `brand` is C3, not T2.
  */
+// P1-D1.2 — Landing Page alias = canonical page identity only (architect decision
+// DATA_MINIMIZATION / CANONICAL_PAGE_IDENTITY_ONLY). The alias is the bare canonical
+// URL of an approved MARKT page — never a query, fragment, CID, campaign or UTM value
+// (those keep travelling in their own legacy fields). Approved set = the 91 canonical
+// URLs of sitemap.xml @50e4b98 (sha256 0b0c23d0…), each self-canonical in the public
+// build, not a redirect source, live 200 on 2026-12-02. Anything not confirmed → "".
+const LANDING_ORIGIN = "https://betongoldmarkt.de";
+const LANDING_PAGES = new Set([
+  "/", "/angebote/", "/angebote/apartment-sonnenstrand-42000/", "/angebote/apartment-varna-meerblick-68000/",
+  "/angebote/bankimmobilie-burgas-studio-27000/", "/angebote/grundstueck-sonnenstrand-28000/",
+  "/angebote/haus-burgas-120000/", "/angebote/haus-rhodopen-45000/", "/angebote/robinson-beach-b4-8/",
+  "/angebote/robinson-beach-c2-3/", "/angebote/studio-burgas-35000/",
+  "/angebote/studio-gardenia-hills-a-202-53m2/", "/angebote/studio-gardenia-hills-a-203-54m2/",
+  "/angebote/studio-gardenia-hills-b-401-45m2/", "/angebote/studio-gardenia-hills-c-202-52m2/",
+  "/angebote/studio-gardenia-hills-h-202-55m2/", "/angebote/studio-varna-29000/",
+  "/angebote/wohnung-gardenia-hills-a-201-66m2/", "/angebote/wohnung-gardenia-hills-a-204-105m2/",
+  "/angebote/wohnung-nessebar-55000/", "/auktionen/", "/auswandern-bulgarien/", "/bankimmobilien/",
+  "/besichtigung-bulgarien/", "/betreuung-bulgarien/", "/bulgarien-euro-schengen/", "/burgas-vs-varna/",
+  "/datenschutz/", "/dietrich-bauer/", "/distressed-immobilien-bulgarien/",
+  "/dokumente-immobilienkauf-bulgarien/", "/faq/", "/ferienimmobilien-bulgarien/",
+  "/finanzierung-immobilien-bulgarien/", "/gewerbe-bulgarien/", "/grundbuch-bulgarien/",
+  "/grundstuecke-bulgarien/", "/haeuser-bulgarien/", "/hotel-investments/", "/hotel-investments/aparthotel/",
+  "/immobilien-bansko/", "/immobilien-bulgarien-fuer-deutsche-kaeufer/", "/immobilien-bulgarien-guide-2026/",
+  "/immobilien-bulgarien-preise/", "/immobilien-bulgarien/", "/immobilien-burgas/", "/immobilien-nessebar/",
+  "/immobilien-plovdiv/", "/immobilien-ruse/", "/immobilien-sofia/", "/immobilien-sonnenstrand/",
+  "/immobilien-stara-zagora/", "/immobilien-varna/", "/impressum/", "/industriegrundstuecke-bulgarien/",
+  "/industrieimmobilien-bulgarien/", "/industrieimmobilien-bulgarien/sofia-belt/",
+  "/industrieimmobilien-bulgarien/trakia-plovdiv/", "/investor-check/",
+  "/investoren-lots/gardenia-hills-10-units/", "/investoren-lots/gardenia-hills-20-units/",
+  "/investoren-lots/gardenia-hills-3-studios/", "/investoren-lots/gardenia-hills-5-units/",
+  "/kaufnebenkosten-bulgarien/", "/kaufprozess-bulgarien/", "/kontakt/", "/lebenshaltungskosten-bulgarien/",
+  "/logistikimmobilien-bulgarien/", "/markt-anfrage/", "/neubau-bulgarien/", "/neubau-bulgarien/nessebar/",
+  "/notar-immobilienkauf-bulgarien/", "/offmarket/", "/produktionshallen-fabriken-bulgarien/", "/projekte/",
+  "/projekte/gardenia-hills/", "/projekte/gardenia-hills/2-zimmer/", "/projekte/gardenia-hills/3-zimmer/",
+  "/projekte/gardenia-hills/studios/", "/projekte/robinson-beach/", "/projekte/robinson-beach/2-zimmer/",
+  "/projekte/robinson-beach/3-zimmer/", "/pruefung/", "/ratenzahlung-bankimmobilien/",
+  "/ratenzahlung-bulgarien/", "/regionen/", "/rendite-immobilien-bulgarien/",
+  "/schwarzmeerkueste-bulgarien/", "/uebergabe-immobilien-bulgarien/", "/warum-bulgarien/",
+  "/wohnung-bulgarien-meer/",
+]);
+function allowedLandingUrl(value) {
+  const v = s(value);
+  if (!v || v.length > 2048) return "";
+  if (/[^\x21-\x7e]|\\/.test(v)) return "";                 // whitespace, control, non-ASCII, backslash
+  if (!v.startsWith(LANDING_ORIGIN + "/")) return "";        // no userinfo, port, case or scheme variants
+  let u;
+  try { u = new URL(v); } catch { return ""; }
+  if (u.origin !== LANDING_ORIGIN || u.username || u.password || u.port) return "";
+  const pre = v.split("#")[0];
+  const q = pre.indexOf("?");
+  const path = (q < 0 ? pre : pre.slice(0, q)).slice(LANDING_ORIGIN.length);
+  if (path !== u.pathname || !LANDING_PAGES.has(path)) return "";  // exact approved page, no normalisation
+  if (q >= 0) {                                              // query is never output, but must be unambiguous
+    const seen = new Set();
+    for (const part of pre.slice(q + 1).split("&")) {
+      if (!part) continue;
+      const raw = part.split("=")[0];
+      let key;
+      try { key = decodeURIComponent(raw); } catch { return ""; }
+      if (key !== raw || !/^[A-Za-z0-9_-]{1,64}$/.test(key) || seen.has(key)) return "";  // encoded / odd / duplicate
+      seen.add(key);
+    }
+  }
+  return LANDING_ORIGIN + path;
+}
+
 function buildOutbound(fields, canonical, dedup) {
   const outbound = {};
   for (const k of Object.keys(fields)) {
@@ -468,6 +534,15 @@ function buildOutbound(fields, canonical, dedup) {
   // ?cid= out of 1.page_url>)). The clients now populate the registered `cid`
   // field, so the first branch hits; the alias keeps the second branch intact.
   if (trim(outbound.cid)) outbound.content_id = trim(outbound.cid);
+
+  // P1-D1 — Landing Page compatibility alias. Make [57] fills MARKT_LEADS
+  // "Landing Page" from {{1.landing_page}} only; the registered Netlify field is
+  // `landing`. Same value, legacy name — `landing` itself stays untouched. Sent
+  // only as the canonical identity of an approved MARKT page (allowedLandingUrl); a client
+  // value under `landing_page` is never passed through.
+  const landingPage = allowedLandingUrl(canonical.landing);
+  if (landingPage) outbound.landing_page = landingPage;
+  else delete outbound.landing_page;
 
   // Idempotency verdict travels with the lead so it is auditable downstream.
   outbound.dedup_status = dedup.dedup_status;
