@@ -364,7 +364,7 @@ function icSubmit(){
   if(!n||!e){alert('Bitte Name und E-Mail angeben.');return;}
 
   // Email format validation (RFC-lite: local@domain.tld)
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2}$/.test(e)){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){
     alert('Bitte eine gültige E-Mail-Adresse angeben.');return;
   }
 
