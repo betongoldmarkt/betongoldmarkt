@@ -1,5 +1,8 @@
 <!DOCTYPE html><html lang="de"><head>
-<script>(function(){try{if(localStorage.getItem("bgm_analytics_consent")!=="granted")return;var R=/[?&](utm_source|utm_medium|utm_campaign|utm_content|fbclid|gclid|pub)=/,s=window.location.search||"",k="bgm_landing_url",e=sessionStorage.getItem(k);if((R.test(s)&&!(e&&R.test(e)))||!e){sessionStorage.setItem(k,window.location.href);sessionStorage.setItem("bgm_landing_search",s);}}catch(x){}})();</script>
+<meta name="referrer" content="origin">
+<script src="/assets/attribution-touch.js?v=234a1f8893" data-role="capture"></script>
+<!-- P260 R3: same landing collector as before, but it stores only the address reduced by the Markt rules -->
+<script>(function(){try{if(localStorage.getItem("bgm_analytics_consent")!=="granted")return;var T=window.BGAttributionTouch;if(!T)return;var c=T.cleanLanding(window.location.href);if(!c)return;var q=c.indexOf("?"),s=q<0?"":c.slice(q),R=/[?&](utm_source|utm_medium|utm_campaign|utm_content|fbclid|gclid|pub)=/,k="bgm_landing_url",e=sessionStorage.getItem(k);if((R.test(s)&&!(e&&R.test(e)))||!e){sessionStorage.setItem(k,c);sessionStorage.setItem("bgm_landing_search",s);}}catch(x){}})();</script>
 
 
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -211,6 +214,8 @@ textarea.ic-inp{resize:vertical;min-height:74px;font-family:inherit;}
   <input type="hidden" name="utm_term" value="">
   <input type="hidden" name="landing" value="">
   <input type="hidden" name="referrer" value="">
+<input type="hidden" name="first_touch_referrer" value="">
+<input type="hidden" name="first_touch_brand" value="">
   <input type="hidden" name="region" value="">
   <input type="hidden" name="cluster" value="">
   <input type="hidden" name="is_test" value="">
@@ -396,7 +401,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 });
 </script>
-<script src="/assets/lead-capture.js?v=t2-20260813"></script>
+<script src="/assets/lead-capture.js?v=d50acb7252"></script>
 
 <div aria-hidden="true" aria-label="Datenschutz-Einstellungen" class="mc-consent" data-ga4="G-C43M2LD17H" data-metricool="502940d043c4689f2e9791433cd5d1a2" hidden="" id="mc-consent" role="dialog">
 <div class="mc-consent__row">

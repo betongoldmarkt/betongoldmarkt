@@ -513,6 +513,27 @@ function allowedLandingUrl(value) {
   return LANDING_ORIGIN + path;
 }
 
+// P260 R3: exact lists for the three attribution fields of the Käufer-Check. Anything outside them is
+// sent as an empty string, never passed through. first_touch_referrer: approved external source hosts
+// (identical to attribution-touch.js); first_touch_brand: neighbouring brand sites only (this receiving
+// site and its www variant are internal); entry_point: the registered values of this form (with or without
+// a button). Applied to the investor-check form only; the other governed forms keep their values unchanged.
+const P260_EXTERNAL = new Set(("www.linkedin.com linkedin.com lnkd.in www.facebook.com facebook.com " +
+  "m.facebook.com l.facebook.com lm.facebook.com www.instagram.com instagram.com l.instagram.com www.pinterest.com " +
+  "pinterest.com www.pinterest.de pinterest.de pin.it www.youtube.com youtube.com m.youtube.com www.tiktok.com " +
+  "tiktok.com t.me web.telegram.org www.google.com google.com www.google.de google.de www.google.at www.google.ch")
+  .split(" ").map((h) => "https://" + h + "/"));
+const P260_NEIGHBOUR = new Set(["https://betongoldkapital.de/", "https://www.betongoldkapital.de/",
+  "https://bgrealassets.com/", "https://www.bgrealassets.com/"]);
+const P260_CTA = ["m-preise-nav", "m-preise-budget", "m-preise-begriffe", "m-preise-weiter", "m-preise-ende", "unknown"];
+const P260_ENTRY = new Set(["markt-investor-check", "markt:investor-check"]
+  .concat(P260_CTA.map((c) => "markt-investor-check:cta=" + c)));
+function p260Attribution(outbound) {
+  if ("first_touch_referrer" in outbound) outbound.first_touch_referrer = P260_EXTERNAL.has(outbound.first_touch_referrer) ? outbound.first_touch_referrer : "";
+  if ("first_touch_brand" in outbound) outbound.first_touch_brand = P260_NEIGHBOUR.has(outbound.first_touch_brand) ? outbound.first_touch_brand : "";
+  if ("entry_point" in outbound) outbound.entry_point = P260_ENTRY.has(outbound.entry_point) ? outbound.entry_point : "";
+}
+
 function buildOutbound(fields, canonical, dedup) {
   const outbound = {};
   for (const k of Object.keys(fields)) {
@@ -522,6 +543,7 @@ function buildOutbound(fields, canonical, dedup) {
 
   // Server-authored values win, unconditionally.
   Object.assign(outbound, canonical);
+  if (canonical.form_name === "investor-check") p260Attribution(outbound);
 
   // Aliases the browser payload also carried. Make [24] reads {{1.telefon}};
   // the mirrors exist so any mapping on {{1.phone}} / {{1.whatsapp}} that was
