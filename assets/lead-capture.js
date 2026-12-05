@@ -427,8 +427,40 @@ try { window.BGM.captureFirstTouch(); } catch (e) {}
     // ifempty(1.cid; ifempty(1.content_id; parse(1.page_url))) chain still
     // resolves exactly as it does today. Only one of the two names exists per
     // form; the other is silently skipped.
+    // P260 R2: the brand rules are applied again while the package is built — stored first-touch
+    // addresses written by other collectors may still carry unknown parameters or fragments.
+    var T = window.BGAttributionTouch;
+    if (T && form.elements && form.elements['first_touch_referrer']) {
+      ['page_url', 'landing_page', 'first_touch_url'].forEach(function (k) {
+        if (p[k]) { p[k] = T.cleanLanding(String(p[k])) || T.cleanLanding(String(window.location.href)) || ''; }
+      });
+      if (p['referrer']) { var rc = T.classify(String(p['referrer'])); p['referrer'] = rc.kind === 'internal' ? (T.cleanLanding(String(p['referrer'])) || '') : rc.value; }
+      // R3: single values from the current address or the first touch follow the same Markt rules;
+      // utm_term is never transmitted.
+      ['cid', 'content_id', 'cluster', 'cluster_id', 'campaign', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+        if (p[k] && !T.validParam(k, p[k])) { p[k] = ''; }
+      });
+      p['utm_term'] = '';
+      if (form.elements['utm_term']) { form.elements['utm_term'].value = ''; }
+    }
     if (setField(form, 'page_url', p['page_url'], true)) wrote.push('page_url');
     if (setField(form, 'page',     p['page_url'], true)) wrote.push('page');
+
+    // P260 R2: consent is read now, immediately before the native submit. The first-touch referrer is
+    // split into an external source and an own-brand transition; without consent both stay empty.
+    // The button travels in entry_point only as confirmed on load (see the P260 block at the end).
+    try {
+      if (T && form.elements && form.elements['first_touch_referrer']) {
+        var ep = form.elements['entry_point'];
+        if (ep && ep.value === 'markt-investor-check' && window.__bgmCta) { ep.value = ep.value + ':cta=' + window.__bgmCta; wrote.push('entry_point'); }
+        var ft = T.granted() && window.BGAttribution ? window.BGAttribution.firstTouch() : null;
+        var fc = ft && ft.referrer ? T.classify(String(ft.referrer)) : { kind: 'none', value: '' };
+        form.elements['first_touch_referrer'].value = fc.kind === 'external' ? fc.value : '';
+        if (form.elements['first_touch_brand']) { form.elements['first_touch_brand'].value = fc.kind === 'brand' ? fc.value : ''; }
+        wrote.push('first_touch');
+      }
+    } catch (e) {}
+
 
     var fill = {
       cid:          p['cid'] || p['content_id'],
@@ -472,4 +504,27 @@ try { window.BGM.captureFirstTouch(); } catch (e) {}
     form.submit();
 
   }, true);
+})();
+
+// ── P260 R3 · button confirmation on the Käufer-Check page ───────────────────
+// A ?cta= value counts only if it is one of the registered price-page buttons AND this page was
+// opened from that page (document.referrer; no storage, consent-free); otherwise entry_point gets
+// cta=unknown. The address is not rewritten: the form page sends Referrer-Policy origin, so the
+// Referer of the submission (which Netlify writes into `referrer`) carries no path or query at all.
+(function () {
+  try {
+    if (window.location.pathname !== '/investor-check/') return;
+    var REG = { 'm-preise-nav': 1, 'm-preise-budget': 1, 'm-preise-begriffe': 1, 'm-preise-weiter': 1, 'm-preise-ende': 1 };
+    var PAGE = '/immobilien-bulgarien-preise/';
+    var u = new URL(window.location.href);
+    if (!u.searchParams.has('cta')) return;
+    var cta = u.searchParams.get('cta') || '', ok = false;
+    try {
+      var r = new URL(document.referrer);
+      var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      ok = REG.hasOwnProperty(cta) && u.searchParams.getAll('cta').length === 1 && r.origin === window.location.origin &&
+           r.pathname === PAGE && !(nav && nav.type === 'back_forward');
+    } catch (e) {}
+    window.__bgmCta = ok ? cta : 'unknown';
+  } catch (e) {}
 })();
