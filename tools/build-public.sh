@@ -71,4 +71,6 @@ while IFS= read -r -d '' abs; do
   copied=$((copied+1))
 done < <(find "$ROOT" -type f -print0)
 
+python3 "$ROOT/tools/render-sofia-offers.py" "$OUT"
+
 echo "P0 public build complete: $copied copied, $skipped excluded -> $OUT"
