@@ -83,6 +83,10 @@
 
   <!-- NEW: Hotel Investments -->
   <url><loc>https://betongoldmarkt.de/hotel-investments/</loc><lastmod>2026-08-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://betongoldmarkt.de/hotel-investments/hotel-sunny-beach/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://betongoldmarkt.de/hotel-investments/hotel-burgas/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://betongoldmarkt.de/hotel-investments/nessebar/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://betongoldmarkt.de/hotel-investments/pomorie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- NEW: Neubau Bulgarien -->
   <url><loc>https://betongoldmarkt.de/neubau-bulgarien/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
