@@ -26,6 +26,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://betongoldmarkt.de/investor-check/","url":"https://betongoldmarkt.de/investor-check/","name":"Käufer-Check – Objektzugang für Käufer | Beton Gold Markt","alternateName":"Käufer-Check","description":"Käufer-Check von Beton Gold Markt: Ziel, Eigenkapital, Zeithorizont – 60 Sekunden. Objektzugang in Bulgarien für Käufer aus Deutschland, Österreich, Schweiz.","isPartOf":{"@id":"https://betongoldmarkt.de/#website"},"publisher":{"@id":"https://betongoldkapital.de/#bg-real-assets-eood"},"about":{"@id":"https://betongoldmarkt.de/#brand"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://betongoldmarkt.de/"},{"@type":"ListItem","position":2,"name":"Käufer-Check","item":"https://betongoldmarkt.de/investor-check/"}]}]}</script>
 <style>
 #step-system{position:fixed;inset:0;z-index:1;background:var(--bg,#0a0c10);display:flex;align-items:flex-start;justify-content:center;padding:24px 20px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+/* F-FORM-01 — the step container starts below the sticky header (bottom edge measured in script), so the start of every step is reachable on narrow screens */
+#step-system{top:var(--ic-top,0px);scroll-padding-top:12px;}
 .ic-step{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:520px;width:100%;margin:auto 0;animation:icFade .22s ease;}
 .ic-step.active{display:flex;}
 @keyframes icFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -193,6 +195,18 @@ textarea.ic-inp{resize:vertical;min-height:74px;font-family:inherit;}
   </div>
 
 </div>
+<script>
+/* F-FORM-01 — keep the step container below the sticky header. Presentation only: sets one CSS variable. */
+(function(){
+  var h=document.querySelector('header.header'),s=document.getElementById('step-system');
+  if(!h||!s) return;
+  function fit(){ var b=Math.max(0,Math.round(h.getBoundingClientRect().bottom)); s.style.setProperty('--ic-top',b+'px'); }
+  fit();
+  window.addEventListener('resize',fit); window.addEventListener('orientationchange',fit); window.addEventListener('load',fit);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(h);
+})();
+</script>
 
 <!-- ORIGINAL FORM — hidden, backend unchanged -->
 <main style="display:none;">
@@ -333,6 +347,8 @@ function icGo(step){
   document.querySelectorAll('.ic-step').forEach(function(el){el.classList.remove('active');});
   var s=document.getElementById('s'+step);
   if(s) s.classList.add('active');
+  // F-FORM-01: every step opens at its start (label and first option visible), forward and back
+  var sys=document.getElementById('step-system'); if(sys) sys.scrollTop=0;
 }
 function icSet(field,value){
   var el=document.getElementById('ic-'+field.replace('_raw',''));
