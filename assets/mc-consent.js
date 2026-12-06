@@ -14,6 +14,16 @@
   function granted() { return read() === 'granted'; }
   function decided() { var v = read(); return v === 'granted' || v === 'denied'; }
 
+  // COMMERCIAL_R1 (Registry §279): attribution keys that the Markt collectors write only with
+  // analytics consent (attribution-touch.js, markt.js / lead-capture.js, attribution.js). They live
+  // in this tab's sessionStorage and are removed whenever consent is not granted, so an earlier
+  // source can never come back after a later re-grant. Form fields and other data are not touched.
+  var ATTR_SESSION = ['bg_first_touch_v1', 'bg_first_touch_src_v1', 'bgm_landing_url', 'bgm_first_touch', 'bgm_landing_search'];
+  function purgeAttribution() {
+    for (var i = 0; i < ATTR_SESSION.length; i++) { try { sessionStorage.removeItem(ATTR_SESSION[i]); } catch (e) {} }
+  }
+  function purgeUnlessGranted() { if (!granted()) purgeAttribution(); }
+
   function loadGA4() {
     if (!GA4 || window.__bgm_ga4) return;
     window.__bgm_ga4 = true;
@@ -53,21 +63,35 @@
     if (!btn) return;
     btn.addEventListener('click', function () {
       clear();
+      purgeAttribution();
       show();
       if (out) out.textContent = 'Ihre Auswahl wurde zurückgesetzt. Bitte entscheiden Sie erneut. Bis dahin werden keine Analyse-Dienste geladen.';
     });
   }
 
-  function init() {
-    bindWithdraw();
-    if (granted()) { loadAnalytics(); hide(); return; }
-    if (decided())  { hide(); return; }          // denied: nothing loads
-    show();
+  // Buttons are bound on every page: after a withdrawal the banner is shown again on the same
+  // page, and the choice made there must take effect.
+  function bindChoice() {
     var ok = document.getElementById('mc-consent-accept');
     var no = document.getElementById('mc-consent-deny');
     if (ok) ok.addEventListener('click', function () { write('granted'); hide(); loadAnalytics(); });
-    if (no) no.addEventListener('click', function () { write('denied');  hide(); });
+    if (no) no.addEventListener('click', function () { write('denied'); purgeAttribution(); hide(); });
   }
+
+  function init() {
+    purgeUnlessGranted();
+    bindWithdraw();
+    bindChoice();
+    if (granted()) { loadAnalytics(); hide(); return; }
+    if (decided())  { hide(); return; }          // denied: nothing loads
+    show();
+  }
+
+  // Withdrawal or refusal in another tab: this tab's keys go too, before any later re-grant.
+  try {
+    window.addEventListener('storage', function (e) { if (!e || e.key === KEY || e.key === null) purgeUnlessGranted(); });
+    window.addEventListener('pageshow', purgeUnlessGranted);   // page restored from the back/forward cache
+  } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
