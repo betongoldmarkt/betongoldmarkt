@@ -68,8 +68,13 @@ h1,h2,h3,p{margin:0}
 .send{display:block;width:100%;font:inherit;font-size:15px;font-weight:700;color:#000;background:var(--gold);border:none;border-radius:12px;padding:16px;cursor:pointer;margin-top:4px}
 .back{background:none;border:none;font:inherit;font-size:13px;color:var(--muted);padding:10px 0 0;cursor:pointer}
 .msg{display:none;font-size:13px;color:#ffb4a8;margin:2px 0 10px}
-.alt{font-size:14px;color:var(--muted);margin-top:16px;text-align:center}
-.alt a{color:var(--gold);font-weight:600}
+.who p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.who b{color:var(--text)}
+.wholinks{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+@media(min-width:560px){.wholinks{grid-template-columns:1fr 1fr}}
+.wholinks a{display:block;font-size:14px;font-weight:600;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.de{font-size:13px;color:var(--muted);margin:0 0 20px}
+.de a{color:var(--gold);font-weight:600}
 .ru-hidden{display:none}
 .cards{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
