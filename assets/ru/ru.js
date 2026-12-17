@@ -10,12 +10,14 @@
   function go(n){steps.forEach(function(s){s.classList.toggle('active',s.getAttribute('data-step')===String(n));});}
   function val(id){var el=document.getElementById(id); return el?el.value.trim():'';}
   function msg(t){var m=document.getElementById('ru-msg'); if(m){m.textContent=t; m.style.display=t?'block':'none';}}
-  var picked='';
+  var picked='', extra={}, kap='';
   function presets(){
     var d=box.getAttribute('data-level'); if(d) pick(d); else if(picked) pick(picked);
     d=box.getAttribute('data-access'); if(d) setField('access_type',d);
     d=box.getAttribute('data-region'); if(d) setField('region_wunsch',d);
-    d=box.getAttribute('data-note'); if(d) setField('nachricht',d.slice(0,500));
+    if(kap) setField('kapital_raw',kap);
+    d=box.getAttribute('data-note')||''; var parts=[]; ['budget','srok'].forEach(function(k){ if(extra[k]) parts.push(extra[k]); });
+    if(d||parts.length) setField('nachricht',[d].concat(parts).filter(Boolean).join(' · ').slice(0,500));
   }
   presets();
   var last=0;
@@ -56,7 +58,9 @@
     var t=e.target.closest('[data-set],[data-go],[data-send]'); if(!t||!box.contains(t)) return;
     if(t.hasAttribute('data-set')){
       var f=t.getAttribute('data-set'), v=t.getAttribute('data-val');
-      if(f==='pick'){picked=v; pick(v);} else setField(f,v);
+      if(f==='pick'){picked=v; pick(v);}
+      else if(f.indexOf('note:')===0){ extra[f.slice(5)]=v; if(t.getAttribute('data-kap')) kap=t.getAttribute('data-kap'); }
+      else setField(f,v);
       go(t.getAttribute('data-next'));
     } else if(t.hasAttribute('data-go')){ go(t.getAttribute('data-go')); }
     else { send(); }
