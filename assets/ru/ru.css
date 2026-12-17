@@ -73,6 +73,7 @@ h1,h2,h3,p{margin:0}
 .wholinks{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
 @media(min-width:560px){.wholinks{grid-template-columns:1fr 1fr}}
 .wholinks a{display:block;font-size:14px;font-weight:600;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.wholinks small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .de{font-size:13px;color:var(--muted);margin:0 0 20px}
 .de a{color:var(--gold);font-weight:600}
 .ru-hidden{display:none}
