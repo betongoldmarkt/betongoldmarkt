@@ -70,7 +70,7 @@ h1,h2,h3,p{margin:0}
 .msg{display:none;font-size:13px;color:#ffb4a8;margin:2px 0 10px}
 .alt{font-size:14px;color:var(--muted);margin-top:16px;text-align:center}
 .alt a{color:var(--gold);font-weight:600}
-.ru-hidden{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ru-hidden{display:none}
 .cards{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
 @media(min-width:960px){.cards{grid-template-columns:1fr 1fr 1fr}}

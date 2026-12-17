@@ -33,7 +33,24 @@
       try{sessionStorage.setItem('bgm_lead_name',n.slice(0,60));}catch(e){}
       window.location.href=form.getAttribute('action'); return;
     }
+    var btn=box.querySelector('[data-send]'); if(btn){btn.disabled=true; btn.textContent='Отправляем…';}
+    // Штатный скрипт сайта записывает служебные поля и вызывает form.submit(). Здесь этот вызов
+    // заменён фоновой отправкой тех же полей: иначе Netlify после отправки показывает немецкую
+    // страницу «спасибо», закреплённую за формой investor-check. Если фоновая отправка не удалась,
+    // выполняется обычная отправка формы — заявка не теряется.
+    var called=false, done=false, target=form.getAttribute('action');
+    function nativeSubmit(){ if(done) return; done=true; HTMLFormElement.prototype.submit.call(form); }
+    form.submit=function(){
+      if(called) return; called=true;
+      try{
+        var body=new URLSearchParams(new FormData(form)).toString();
+        fetch(target,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+          .then(function(r){ if(done) return; if(r.ok){ done=true; window.location.href=target; } else { nativeSubmit(); } })
+          .catch(nativeSubmit);
+      }catch(e){ nativeSubmit(); }
+    };
     form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    setTimeout(function(){ if(!called) form.submit(); },1500);  // штатный скрипт не загрузился
   }
   box.addEventListener('click',function(e){
     var t=e.target.closest('[data-set],[data-go],[data-send]'); if(!t||!box.contains(t)) return;
