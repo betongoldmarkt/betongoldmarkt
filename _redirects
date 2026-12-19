@@ -40,9 +40,9 @@
 
 # Duplikat-Bereinigung: angebote/gardenia-hills-* → projekte/gardenia-hills/*
 /angebote/gardenia-hills-sonnenstrand/  /projekte/gardenia-hills/  301!
-/angebote/gardenia-hills-studios/  /projekte/gardenia-hills/studios/  301!
-/angebote/gardenia-hills-2-zimmer/  /projekte/gardenia-hills/2-zimmer/  301!
-/angebote/gardenia-hills-3-zimmer/  /projekte/gardenia-hills/3-zimmer/  301!
+/angebote/gardenia-hills-studios/  /projekte/gardenia-hills/  301!
+/angebote/gardenia-hills-2-zimmer/  /angebote/wohnung-gardenia-hills-a-201-66m2/  301!
+/angebote/gardenia-hills-3-zimmer/  /angebote/wohnung-gardenia-hills-a-204-105m2/  301!
 
 # PACKAGE A — Ferien ownership. Concrete holiday-property intent is a MARKT
 # surface; Kapital no longer competes for it.
@@ -69,3 +69,51 @@
 /neubau-bulgarien/sunny-beach  /immobilien-sonnenstrand/  301!
 /neubau-bulgarien/varna/  /immobilien-varna/  301!
 /neubau-bulgarien/varna  /immobilien-varna/  301!
+
+# Markt-Bündelung 2026-12-19: 23 dünne Unterseiten → starke Seiten (MARKT_INDEX_PLAN_20261218.md)
+/projekte/gardenia-hills/2-zimmer/  /angebote/wohnung-gardenia-hills-a-201-66m2/  301!
+/projekte/gardenia-hills/2-zimmer  /angebote/wohnung-gardenia-hills-a-201-66m2/  301!
+/projekte/gardenia-hills/3-zimmer/  /angebote/wohnung-gardenia-hills-a-204-105m2/  301!
+/projekte/gardenia-hills/3-zimmer  /angebote/wohnung-gardenia-hills-a-204-105m2/  301!
+/projekte/gardenia-hills/studios/  /projekte/gardenia-hills/  301!
+/projekte/gardenia-hills/studios  /projekte/gardenia-hills/  301!
+/investoren-lots/gardenia-hills-5-units/  /investoren-lots/gardenia-hills-3-studios/  301!
+/investoren-lots/gardenia-hills-5-units  /investoren-lots/gardenia-hills-3-studios/  301!
+/investoren-lots/gardenia-hills-10-units/  /investoren-lots/gardenia-hills-3-studios/  301!
+/investoren-lots/gardenia-hills-10-units  /investoren-lots/gardenia-hills-3-studios/  301!
+/investoren-lots/gardenia-hills-20-units/  /investoren-lots/gardenia-hills-3-studios/  301!
+/investoren-lots/gardenia-hills-20-units  /investoren-lots/gardenia-hills-3-studios/  301!
+/immobilien-sofia/krastova-vada/  /immobilien-sofia/  301!
+/immobilien-sofia/krastova-vada  /immobilien-sofia/  301!
+/immobilien-sofia/ovcha-kupel/  /immobilien-sofia/  301!
+/immobilien-sofia/ovcha-kupel  /immobilien-sofia/  301!
+/immobilien-sofia/mladost-4/  /immobilien-sofia/  301!
+/immobilien-sofia/mladost-4  /immobilien-sofia/  301!
+/immobilien-sofia/dragalevtsi/  /immobilien-sofia/  301!
+/immobilien-sofia/dragalevtsi  /immobilien-sofia/  301!
+/immobilien-sofia/studentski-grad/  /immobilien-sofia/  301!
+/immobilien-sofia/studentski-grad  /immobilien-sofia/  301!
+/immobilien-sofia/lozen/  /immobilien-sofia/  301!
+/immobilien-sofia/lozen  /immobilien-sofia/  301!
+/immobilien-sofia/vitosha/  /immobilien-sofia/  301!
+/immobilien-sofia/vitosha  /immobilien-sofia/  301!
+/immobilien-sofia/manastirski-livadi/  /immobilien-sofia/  301!
+/immobilien-sofia/manastirski-livadi  /immobilien-sofia/  301!
+/immobilien-sofia/malinova-dolina/  /immobilien-sofia/  301!
+/immobilien-sofia/malinova-dolina  /immobilien-sofia/  301!
+/hotel-investments/nessebar/  /hotel-investments/  301!
+/hotel-investments/nessebar  /hotel-investments/  301!
+/hotel-investments/pomorie/  /hotel-investments/  301!
+/hotel-investments/pomorie  /hotel-investments/  301!
+/hotel-investments/hotel-sunny-beach/  /hotel-investments/  301!
+/hotel-investments/hotel-sunny-beach  /hotel-investments/  301!
+/hotel-investments/hotel-burgas/  /hotel-investments/  301!
+/hotel-investments/hotel-burgas  /hotel-investments/  301!
+/neubau-bulgarien/nessebar/  /immobilien-nessebar/  301!
+/neubau-bulgarien/nessebar  /immobilien-nessebar/  301!
+/gewerbe-bulgarien/retail/  /gewerbe-bulgarien/  301!
+/gewerbe-bulgarien/retail  /gewerbe-bulgarien/  301!
+/gewerbe-bulgarien/buero/  /gewerbe-bulgarien/  301!
+/gewerbe-bulgarien/buero  /gewerbe-bulgarien/  301!
+/gewerbe-bulgarien/betriebsimmobilien/  /gewerbe-bulgarien/  301!
+/gewerbe-bulgarien/betriebsimmobilien  /gewerbe-bulgarien/  301!
