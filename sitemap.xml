@@ -5,7 +5,7 @@
   <url><loc>https://betongoldmarkt.de/angebote/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 
   <!-- Hub -->
-  <url><loc>https://betongoldmarkt.de/immobilien-bulgarien/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://betongoldmarkt.de/immobilien-bulgarien/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 
   <!-- Angebote - Einzelobjekte -->
   <url><loc>https://betongoldmarkt.de/angebote/apartment-sonnenstrand-42000/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -21,16 +21,13 @@
   <url><loc>https://betongoldmarkt.de/angebote/robinson-beach-b4-8/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
   <!-- Projekte (canonical — Robinson Beach) -->
-  <url><loc>https://betongoldmarkt.de/projekte/</loc><lastmod>2026-08-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://betongoldmarkt.de/projekte/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://betongoldmarkt.de/projekte/robinson-beach/</loc><lastmod>2026-10-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://betongoldmarkt.de/projekte/robinson-beach/3-zimmer/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://betongoldmarkt.de/projekte/robinson-beach/2-zimmer/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
   <!-- Projekte (canonical — Gardenia Hills) -->
-  <url><loc>https://betongoldmarkt.de/projekte/gardenia-hills/</loc><lastmod>2026-10-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://betongoldmarkt.de/projekte/gardenia-hills/studios/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/projekte/gardenia-hills/2-zimmer/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/projekte/gardenia-hills/3-zimmer/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://betongoldmarkt.de/projekte/gardenia-hills/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://betongoldmarkt.de/angebote/studio-gardenia-hills-b-401-45m2/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://betongoldmarkt.de/angebote/studio-gardenia-hills-a-202-53m2/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://betongoldmarkt.de/angebote/studio-gardenia-hills-a-203-54m2/</loc><lastmod>2026-08-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -53,16 +50,7 @@
   <url><loc>https://betongoldmarkt.de/immobilien-nessebar/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://betongoldmarkt.de/immobilien-sonnenstrand/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://betongoldmarkt.de/immobilien-varna/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/malinova-dolina/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/studentski-grad/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/vitosha/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/dragalevtsi/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/krastova-vada/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/manastirski-livadi/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/mladost-4/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/ovcha-kupel/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://betongoldmarkt.de/immobilien-sofia/lozen/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://betongoldmarkt.de/immobilien-sofia/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://betongoldmarkt.de/schwarzmeerkueste-bulgarien/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://betongoldmarkt.de/regionen/</loc><lastmod>2026-08-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://betongoldmarkt.de/dietrich-bauer/</loc><lastmod>2026-08-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -76,21 +64,13 @@
 
   <!-- Investor -->
   <url><loc>https://betongoldmarkt.de/investor-check/</loc><lastmod>2026-09-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/investoren-lots/gardenia-hills-3-studios/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/investoren-lots/gardenia-hills-5-units/</loc><lastmod>2026-08-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://betongoldmarkt.de/investoren-lots/gardenia-hills-10-units/</loc><lastmod>2026-08-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://betongoldmarkt.de/investoren-lots/gardenia-hills-20-units/</loc><lastmod>2026-08-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://betongoldmarkt.de/investoren-lots/gardenia-hills-3-studios/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- NEW: Hotel Investments -->
-  <url><loc>https://betongoldmarkt.de/hotel-investments/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://betongoldmarkt.de/hotel-investments/hotel-sunny-beach/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/hotel-investments/hotel-burgas/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/hotel-investments/nessebar/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://betongoldmarkt.de/hotel-investments/pomorie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://betongoldmarkt.de/hotel-investments/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- NEW: Neubau Bulgarien -->
-  <url><loc>https://betongoldmarkt.de/neubau-bulgarien/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://betongoldmarkt.de/neubau-bulgarien/nessebar/</loc><lastmod>2026-08-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://betongoldmarkt.de/neubau-bulgarien/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- NEW: Grundstücke Investment -->
 
@@ -125,7 +105,7 @@
 <url><loc>https://betongoldmarkt.de/logistikimmobilien-bulgarien/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://betongoldmarkt.de/industriegrundstuecke-bulgarien/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://betongoldmarkt.de/industrieimmobilien-bulgarien/sofia-belt/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://betongoldmarkt.de/gewerbe-bulgarien/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<url><loc>https://betongoldmarkt.de/gewerbe-bulgarien/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://betongoldmarkt.de/distressed-immobilien-bulgarien/</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://betongoldmarkt.de/finanzierung-immobilien-bulgarien/</loc><lastmod>2026-08-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://betongoldmarkt.de/bulgarien-euro-schengen/</loc><lastmod>2026-08-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -136,7 +116,4 @@
 <url><loc>https://betongoldmarkt.de/angebote/haus-75000-einbeck/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://betongoldmarkt.de/immobilien-bulgarien-investment/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://betongoldmarkt.de/grundstuecke-investment/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://betongoldmarkt.de/gewerbe-bulgarien/betriebsimmobilien/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://betongoldmarkt.de/gewerbe-bulgarien/buero/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://betongoldmarkt.de/gewerbe-bulgarien/retail/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
